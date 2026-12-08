@@ -65,7 +65,7 @@ export default function Footer() {
             <span>© {currentYear} Mehdi</span>
             <span aria-hidden="true">·</span>
             <span>
-              Built with{" "}
+              Made by{" "}
               <a
                 href="https://www.instagram.com/mohdev10/"
                 target="_blank"

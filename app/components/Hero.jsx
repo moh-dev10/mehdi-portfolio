@@ -31,7 +31,7 @@ export default function Hero() {
             <div className="hero-stagger-4 mt-10 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-[2px] bg-accent px-5 py-3 text-sm font-semibold text-accent-fg transition-colors duration-150 hover:bg-accent-hover whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-accent px-5 py-3 text-sm font-semibold text-white dark:text-accent-fg transition-colors duration-150 hover:bg-accent-hover whitespace-nowrap shrink-0"
               >
                 <span>Explore Selected Work</span>
                 <ArrowDown size={15} aria-hidden="true" />
