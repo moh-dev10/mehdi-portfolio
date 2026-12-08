@@ -26,8 +26,11 @@ export default function About() {
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
               <span className="mono text-xs text-accent">03. Background</span>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl text-balance">
-                Mathematical foundations applied to real datasets.
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl text-balance">
+                Mathematical rigor{" "}
+                <span className="font-editorial italic font-normal text-accent">
+                  applied to real data.
+                </span>
               </h2>
             </div>
 
@@ -47,8 +50,10 @@ export default function About() {
         <div className="mt-12 grid gap-8 border-t border-border pt-10 sm:grid-cols-3">
           {pillars.map((pillar, index) => (
             <Reveal key={pillar.num} delay={index * 60}>
-              <div className="space-y-2">
-                <span className="mono text-xs text-accent">{pillar.num}</span>
+              <div className="space-y-2.5">
+                <span className="font-editorial italic text-2xl text-accent leading-none block">
+                  {pillar.num}
+                </span>
                 <h3 className="text-sm font-semibold text-foreground">
                   {pillar.title}
                 </h3>

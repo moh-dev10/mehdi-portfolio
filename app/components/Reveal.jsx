@@ -6,8 +6,9 @@ export default function Reveal({
   children,
   className = "",
   delay = 0,
-  y = 16,
+  y = 14,
   duration = 550,
+  variant = "fade",
   as: Component = "div",
 }) {
   const ref = useRef(null);
@@ -25,8 +26,8 @@ export default function Reveal({
         }
       },
       {
-        rootMargin: "0px 0px -30px 0px",
-        threshold: 0.08,
+        rootMargin: "0px 0px -20px 0px",
+        threshold: 0.05,
       }
     );
 
@@ -34,10 +35,15 @@ export default function Reveal({
     return () => observer.disconnect();
   }, []);
 
+  const baseClass =
+    variant === "curtain"
+      ? `curtain-item ${isVisible ? "curtain-visible" : "curtain-hidden"}`
+      : `reveal-item ${isVisible ? "reveal-visible" : "reveal-hidden"}`;
+
   return (
     <Component
       ref={ref}
-      className={`reveal-item ${isVisible ? "reveal-visible" : "reveal-hidden"} ${className}`.trim()}
+      className={`${baseClass} ${className}`.trim()}
       style={{
         "--reveal-delay": `${delay}ms`,
         "--reveal-y": `${y}px`,

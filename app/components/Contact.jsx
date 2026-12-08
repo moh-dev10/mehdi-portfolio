@@ -108,8 +108,11 @@ export default function Contact() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
               <span className="mono text-xs text-accent">06. Contact</span>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl text-balance">
-                Get in touch.
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl text-balance">
+                Start a{" "}
+                <span className="font-editorial italic font-normal text-accent">
+                  conversation.
+                </span>
               </h2>
             </div>
 

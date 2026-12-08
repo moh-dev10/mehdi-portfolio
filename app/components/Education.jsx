@@ -9,10 +9,13 @@ export default async function Education() {
       <div className="wrap">
         <Reveal delay={0}>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-xl">
+            <div className="max-w-2xl">
               <span className="mono text-xs text-accent">05. Education</span>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl text-balance">
-                Academic timeline & coursework.
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl text-balance">
+                Academic timeline{" "}
+                <span className="font-editorial italic font-normal text-accent">
+                  &amp; coursework.
+                </span>
               </h2>
             </div>
 
@@ -25,12 +28,12 @@ export default async function Education() {
         <div className="mt-10 divide-y divide-border border-y border-border">
           {education.map((item, index) => (
             <Reveal key={item.period + item.qualification} delay={index * 60} duration={460}>
-              <div className="grid gap-4 py-7 lg:grid-cols-[220px_1fr] lg:gap-10">
+              <div className="grid gap-4 py-8 lg:grid-cols-[240px_1fr] lg:gap-10">
                 <div>
-                  <span className="mono text-xs font-medium text-accent">
+                  <span className="font-editorial italic text-xl text-accent">
                     {item.period}
                   </span>
-                  <span className="mt-1 block text-xs text-muted-2">
+                  <span className="mono mt-1 block text-xs text-muted-2">
                     {item.location}
                   </span>
                 </div>

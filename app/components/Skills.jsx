@@ -12,14 +12,17 @@ export default async function Skills() {
   const skillMatrix = await getSkillCategories();
 
   return (
-    <section id="skills" className="section border-b border-border">
+    <section id="skills" className="section border-b border-border bg-background-soft">
       <div className="wrap">
         <Reveal delay={0}>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-xl">
-              <span className="mono text-xs text-accent">04. Skills & Expertise</span>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl text-balance">
-                Technical toolset & academic foundations.
+            <div className="max-w-2xl">
+              <span className="mono text-xs text-accent">04. Skills &amp; Expertise</span>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl text-balance">
+                Technical toolset &amp;{" "}
+                <span className="font-editorial italic font-normal text-accent">
+                  academic foundations.
+                </span>
               </h2>
             </div>
 
@@ -29,14 +32,18 @@ export default async function Skills() {
           </div>
         </Reveal>
 
-        {/* Clean Structured 2-Column Matrix (No arbitrary percentage bars/charts) */}
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           {skillMatrix.map((group, index) => (
             <Reveal key={group.category} delay={index * 50}>
-              <div className="h-full rounded-[2px] border border-border bg-surface p-6">
-                <span className="mono text-xs font-medium text-accent">
-                  {group.category}
-                </span>
+              <div className="h-full rounded-[2px] border border-border bg-surface p-6 transition-colors duration-150 hover:border-border-strong">
+                <div className="flex items-baseline justify-between border-b border-border-muted pb-3">
+                  <span className="mono text-xs font-medium text-accent">
+                    {group.category}
+                  </span>
+                  <span className="font-editorial italic text-lg text-muted-2">
+                    0{index + 1}
+                  </span>
+                </div>
 
                 <div className="mt-4 divide-y divide-border-muted">
                   {group.items.map((item) => (
@@ -60,9 +67,8 @@ export default async function Skills() {
           ))}
         </div>
 
-        {/* Upcoming Exploration */}
         <Reveal delay={120}>
-          <div className="mt-8 rounded-[2px] border border-border bg-background-soft p-6">
+          <div className="mt-8 rounded-[2px] border border-border bg-surface p-6">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="shrink-0">
                 <span className="mono text-xs font-medium text-accent">
