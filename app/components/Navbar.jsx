@@ -53,9 +53,9 @@ export default function Navbar() {
         {/* Zone 1: Single-line brand wordmark */}
         <a
           href="#hero"
-          className="text-base font-bold tracking-tight text-foreground whitespace-nowrap shrink-0 transition-colors hover:text-olive"
+          className="text-base font-bold tracking-tight text-foreground whitespace-nowrap shrink-0 transition-colors hover:text-accent"
         >
-          Mehdi<span className="text-olive">.</span>
+          Mehdi<span className="text-accent">.</span>
         </a>
 
         {/* Zone 2: Concise single-line navigation links */}
@@ -76,7 +76,7 @@ export default function Navbar() {
               >
                 {link.name}
                 <span
-                  className={`absolute right-0 -bottom-0.5 left-0 h-[1.5px] bg-olive transition-opacity duration-150 ${
+                  className={`absolute right-0 -bottom-0.5 left-0 h-[1.5px] bg-accent transition-opacity duration-150 ${
                     isActive ? "opacity-100" : "opacity-0"
                   }`}
                 />
@@ -91,7 +91,7 @@ export default function Navbar() {
 
           <a
             href="#contact"
-            className="hidden md:inline-flex h-9 items-center gap-1.5 rounded-[2px] bg-olive px-4 text-xs font-semibold text-accent-fg transition-colors duration-150 hover:bg-olive-hover whitespace-nowrap shrink-0"
+            className="hidden md:inline-flex h-9 items-center gap-1.5 rounded-[2px] bg-accent px-4 text-xs font-semibold text-accent-fg transition-colors duration-150 hover:bg-accent-hover whitespace-nowrap shrink-0"
           >
             <span>Contact</span>
             <ArrowUpRight size={13} aria-hidden="true" />

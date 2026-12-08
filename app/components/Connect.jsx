@@ -47,7 +47,7 @@ export default function Connect() {
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center gap-1.5 border-t border-border-muted pt-3.5 text-xs font-semibold text-olive">
+                <div className="mt-5 flex items-center gap-1.5 border-t border-border-muted pt-3.5 text-xs font-semibold text-accent">
                   <span>{profile.cta}</span>
                   <ArrowUpRight
                     size={13}

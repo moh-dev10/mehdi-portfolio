@@ -100,7 +100,7 @@ export default function MobileNav() {
               key={link.name}
               href={link.href}
               onClick={closeMenu}
-              className="flex items-center justify-between px-3 py-3 text-sm font-medium text-foreground transition-colors hover:text-olive"
+              className="flex items-center justify-between px-3 py-3 text-sm font-medium text-foreground transition-colors hover:text-accent"
             >
               <span>{link.name}</span>
               <ArrowUpRight size={14} className="text-muted-2" aria-hidden="true" />

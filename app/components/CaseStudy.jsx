@@ -43,7 +43,7 @@ export default function CaseStudy() {
         <Reveal delay={0}>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
-              <span className="mono text-xs text-olive">02. Featured Case Study</span>
+              <span className="mono text-xs text-accent">02. Featured Case Study</span>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl text-balance">
                 Algerian property price estimation.
               </h2>
@@ -61,7 +61,7 @@ export default function CaseStudy() {
               {phases.map((phase) => (
                 <div key={phase.index} className="p-6 sm:p-7">
                   <div className="flex items-baseline justify-between border-b border-border-muted pb-3">
-                    <span className="mono text-xs font-medium text-olive">
+                    <span className="mono text-xs font-medium text-accent">
                       {phase.index}
                     </span>
                     <h3 className="text-sm font-semibold text-foreground">
@@ -76,7 +76,7 @@ export default function CaseStudy() {
                   <ul className="mt-5 space-y-2.5 text-xs leading-relaxed text-muted-2">
                     {phase.items.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <span className="mono text-olive" aria-hidden="true">—</span>
+                        <span className="mono text-accent" aria-hidden="true">—</span>
                         <span>{item}</span>
                       </li>
                     ))}

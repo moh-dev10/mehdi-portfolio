@@ -107,7 +107,7 @@ export default function Contact() {
         <Reveal delay={0}>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
-              <span className="mono text-xs text-olive">06. Contact</span>
+              <span className="mono text-xs text-accent">06. Contact</span>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl text-balance">
                 Get in touch.
               </h2>
@@ -131,7 +131,7 @@ export default function Contact() {
                 <div className="mt-4 divide-y divide-border-muted">
                   <div className="flex items-center justify-between gap-3 py-3.5">
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="grid size-8 shrink-0 place-items-center rounded-[2px] border border-border bg-background-soft text-olive">
+                      <span className="grid size-8 shrink-0 place-items-center rounded-[2px] border border-border bg-background-soft text-accent">
                         <Mail size={14} aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
@@ -140,7 +140,7 @@ export default function Contact() {
                         </span>
                         <a
                           href="mailto:mehdi.datasci@outlook.com"
-                          className="block truncate text-sm font-medium text-foreground transition-colors hover:text-olive"
+                          className="block truncate text-sm font-medium text-foreground transition-colors hover:text-accent"
                         >
                           mehdi.datasci@outlook.com
                         </a>
@@ -155,8 +155,8 @@ export default function Contact() {
                     >
                       {copied ? (
                         <>
-                          <Check size={12} className="text-olive" aria-hidden="true" />
-                          <span className="font-medium text-olive">Copied</span>
+                          <Check size={12} className="text-accent" aria-hidden="true" />
+                          <span className="font-medium text-accent">Copied</span>
                         </>
                       ) : (
                         <>
@@ -168,7 +168,7 @@ export default function Contact() {
                   </div>
 
                   <div className="flex items-center gap-3 py-3.5">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-[2px] border border-border bg-background-soft text-olive">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-[2px] border border-border bg-background-soft text-accent">
                       <MapPin size={14} aria-hidden="true" />
                     </span>
                     <div>
@@ -182,7 +182,7 @@ export default function Contact() {
                   </div>
 
                   <div className="flex items-center gap-3 py-3.5">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-[2px] border border-border bg-background-soft text-olive">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-[2px] border border-border bg-background-soft text-accent">
                       <GraduationCap size={14} aria-hidden="true" />
                     </span>
                     <div>
@@ -240,7 +240,7 @@ export default function Contact() {
                       className={`mt-1.5 w-full rounded-[2px] border bg-background-soft px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-2 focus:outline-hidden ${
                         errors.name
                           ? "border-red-600/80 dark:border-red-400/80 focus:border-red-600 dark:focus:border-red-400"
-                          : "border-border focus:border-olive"
+                          : "border-border focus:border-accent"
                       }`}
                     />
                     {errors.name && (
@@ -265,7 +265,7 @@ export default function Contact() {
                       className={`mt-1.5 w-full rounded-[2px] border bg-background-soft px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-2 focus:outline-hidden ${
                         errors.email
                           ? "border-red-600/80 dark:border-red-400/80 focus:border-red-600 dark:focus:border-red-400"
-                          : "border-border focus:border-olive"
+                          : "border-border focus:border-accent"
                       }`}
                     />
                     {errors.email && (
@@ -291,7 +291,7 @@ export default function Contact() {
                     className={`mt-1.5 w-full resize-y rounded-[2px] border bg-background-soft px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-2 focus:outline-hidden ${
                       errors.message
                         ? "border-red-600/80 dark:border-red-400/80 focus:border-red-600 dark:focus:border-red-400"
-                        : "border-border focus:border-olive"
+                        : "border-border focus:border-accent"
                     }`}
                   />
                   {errors.message && (
@@ -305,7 +305,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-[2px] bg-olive px-4 py-2.5 text-xs font-semibold text-accent-fg transition-colors hover:bg-olive-hover disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-[2px] bg-accent px-4 py-2.5 text-xs font-semibold text-accent-fg transition-colors hover:bg-accent-hover disabled:opacity-60 cursor-pointer whitespace-nowrap"
                   >
                     <span>{isSubmitting ? "Sending..." : "Submit Inquiry"}</span>
                     <Send size={13} aria-hidden="true" />
@@ -324,8 +324,8 @@ export default function Contact() {
                 </div>
 
                 {feedback && feedback.type === "success" && (
-                  <div className="flex items-start gap-2 rounded-[2px] border border-olive/40 bg-background-soft p-3 text-xs leading-relaxed text-foreground">
-                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-olive" aria-hidden="true" />
+                  <div className="flex items-start gap-2 rounded-[2px] border border-accent/40 bg-background-soft p-3 text-xs leading-relaxed text-foreground">
+                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                     <span>{feedback.message}</span>
                   </div>
                 )}
@@ -345,7 +345,7 @@ export default function Contact() {
                       onClick={() =>
                         triggerMailtoFallback(formData.name, formData.email, formData.message)
                       }
-                      className="inline-flex items-center gap-1.5 rounded-[2px] bg-olive px-3 py-1.5 text-xs font-semibold text-accent-fg hover:bg-olive-hover cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] bg-accent px-3 py-1.5 text-xs font-semibold text-accent-fg hover:bg-accent-hover cursor-pointer"
                     >
                       <Mail size={12} aria-hidden="true" />
                       <span>Open Email Draft</span>

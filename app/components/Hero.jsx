@@ -1,124 +1,165 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
 
-const toolset = [
-  "Python",
-  "SQL",
-  "Pandas",
-  "NumPy",
-  "Scikit-learn",
-  "Matplotlib",
-  "Seaborn",
-  "Jupyter",
-  "Git",
+const workflowStages = ["01. Ingest", "02. Clean", "03. Encode", "04. 5-Fold CV"];
+
+const scatterPoints = [
+  { cx: 52, cy: 112 },
+  { cx: 78, cy: 102 },
+  { cx: 104, cy: 106 },
+  { cx: 132, cy: 88 },
+  { cx: 162, cy: 84 },
+  { cx: 192, cy: 70 },
+  { cx: 222, cy: 66 },
+  { cx: 252, cy: 52 },
+  { cx: 282, cy: 48 },
+  { cx: 314, cy: 36 },
+  { cx: 344, cy: 30 },
 ];
 
 export default function Hero() {
   return (
-    <section id="hero" className="border-b border-border pt-28 pb-14 md:pt-36 md:pb-20">
+    <section id="hero" className="border-b border-border pt-28 pb-16 md:pt-36 md:pb-20">
       <div className="wrap">
-        <div className="grid items-stretch gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
+        <div className="grid items-stretch gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
           {/* Editorial Headline & CTAs */}
           <Reveal delay={0} duration={420} y={10} className="flex flex-col justify-between">
             <div>
-              <p className="mono text-xs tracking-wide text-olive">
-                USTHB, Algiers · Data Science Undergraduate
+              <p className="mono text-xs tracking-wide text-accent">
+                Mehdi · Data Science · USTHB Algiers
               </p>
 
               <h1 className="mt-4 max-w-2xl text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold tracking-tight text-foreground leading-[1.08] text-balance">
-                Statistical modeling and disciplined data pipelines.
+                Analytical pipelines and statistical modeling.
               </h1>
 
               <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
-                Second-year Data Science student working with Python, SQL, and Scikit-learn—focused on exploratory clarity and sound validation before complexity.
+                Second-year Data Science undergraduate working in Python, SQL, and Scikit-learn—focused on exploratory clarity and sound validation before model complexity.
               </p>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-[2px] bg-olive px-5 py-2.5 text-sm font-semibold text-accent-fg transition-colors duration-150 hover:bg-olive-hover whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-accent px-5 py-2.5 text-sm font-semibold text-accent-fg transition-colors duration-150 hover:bg-accent-hover whitespace-nowrap shrink-0"
               >
-                <span>View Selected Work</span>
+                <span>Explore Projects</span>
                 <ArrowDown size={15} aria-hidden="true" />
               </a>
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-[2px] border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-olive hover:text-olive whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent hover:text-accent whitespace-nowrap shrink-0"
               >
-                <span>Get in Touch</span>
+                <span>Contact</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
           </Reveal>
 
-          {/* Swiss Tabular Profile Index */}
+          {/* Analytical Workflow & Validation Diagram */}
           <Reveal delay={70} duration={460} y={12}>
             <div className="flex h-full flex-col justify-between rounded-[2px] border border-border bg-surface p-6">
-              <div className="border-b border-border pb-3.5">
-                <span className="mono text-xs text-muted-2">Profile Index</span>
-                <p className="mt-1 text-sm font-semibold text-foreground">
-                  Mehdi · Licence Data Science (L2)
-                </p>
+              <div className="flex items-baseline justify-between border-b border-border pb-3.5">
+                <span className="mono text-xs font-medium text-foreground">
+                  Analytical Workflow
+                </span>
+                <span className="mono text-[11px] text-muted-2">
+                  Licence 2 · Bac 2025
+                </span>
               </div>
 
-              <dl className="my-2 divide-y divide-border-muted text-xs">
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="mono text-muted-2">University</dt>
-                  <dd className="text-right font-medium text-foreground">USTHB, Algiers</dd>
-                </div>
+              {/* Minimal Statistical Regression & Pipeline Diagram */}
+              <div className="my-5">
+                <svg
+                  viewBox="0 0 390 140"
+                  className="w-full h-auto"
+                  role="img"
+                  aria-label="Linear baseline fit and data validation pipeline diagram"
+                >
+                  {/* Subtle coordinate grid */}
+                  <line x1="28" y1="20" x2="28" y2="120" style={{ stroke: "var(--border-strong)" }} strokeWidth="1" />
+                  <line x1="28" y1="120" x2="368" y2="120" style={{ stroke: "var(--border-strong)" }} strokeWidth="1" />
+                  <line x1="28" y1="70" x2="368" y2="70" style={{ stroke: "var(--border-muted)" }} strokeDasharray="3 3" strokeWidth="1" />
+                  <line x1="28" y1="45" x2="368" y2="45" style={{ stroke: "var(--border-muted)" }} strokeDasharray="3 3" strokeWidth="1" />
+                  <line x1="28" y1="95" x2="368" y2="95" style={{ stroke: "var(--border-muted)" }} strokeDasharray="3 3" strokeWidth="1" />
 
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="mono text-muted-2">Baccalauréat</dt>
-                  <dd className="mono text-right font-medium text-foreground">2025</dd>
-                </div>
+                  {/* Confidence band polygon */}
+                  <polygon
+                    points="42,102 356,18 356,42 42,120"
+                    style={{ fill: "var(--accent-soft)" }}
+                  />
 
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="mono text-muted-2">Coursework</dt>
-                  <dd className="text-right font-medium text-foreground">
-                    Probability · Linear Algebra · SQL · ML
-                  </dd>
-                </div>
+                  {/* Regression baseline */}
+                  <line
+                    x1="42"
+                    y1="111"
+                    x2="356"
+                    y2="30"
+                    style={{ stroke: "var(--accent)" }}
+                    strokeWidth="1.75"
+                  />
 
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="mono text-muted-2">Projects</dt>
-                  <dd className="mono text-right font-medium text-foreground">
-                    4 Documented Studies
-                  </dd>
-                </div>
+                  {/* Observation points & residual ticks */}
+                  {scatterPoints.map((pt, idx) => {
+                    const lineY = 111 + ((pt.cx - 42) / (356 - 42)) * (30 - 111);
+                    return (
+                      <g key={idx}>
+                        <line
+                          x1={pt.cx}
+                          y1={pt.cy}
+                          x2={pt.cx}
+                          y2={lineY}
+                          style={{ stroke: "var(--muted-2)" }}
+                          strokeOpacity="0.45"
+                          strokeWidth="1"
+                        />
+                        <circle
+                          cx={pt.cx}
+                          cy={pt.cy}
+                          r="3"
+                          style={{
+                            fill: "var(--surface)",
+                            stroke: "var(--accent)",
+                          }}
+                          strokeWidth="1.5"
+                        />
+                      </g>
+                    );
+                  })}
 
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="mono text-muted-2">Availability</dt>
-                  <dd className="text-right font-medium text-olive">
-                    Summer Internships
-                  </dd>
-                </div>
-              </dl>
+                  <text
+                    x="36"
+                    y="16"
+                    style={{ fill: "var(--muted-2)" }}
+                    className="mono text-[9px]"
+                  >
+                    ŷ = f(x) · residual discipline
+                  </text>
+                </svg>
 
-              <div className="border-t border-border pt-3.5 text-xs text-muted-2">
-                Algiers, Algeria · French, English, Arabic
+                {/* Pipeline sequence strip */}
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {workflowStages.map((stage) => (
+                    <div
+                      key={stage}
+                      className="mono rounded-[2px] border border-border bg-background-soft px-2.5 py-1.5 text-[11px] text-muted text-center"
+                    >
+                      {stage}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Verified Academic Context */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3.5 text-xs">
+                <span className="text-muted">Algiers, Algeria</span>
+                <span className="font-medium text-accent">
+                  Available for Summer Internships
+                </span>
               </div>
             </div>
           </Reveal>
-        </div>
-
-        {/* Calm Full-Width Toolset Bar */}
-        <div className="mt-12 border-t border-border pt-6">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-2">
-            <span className="mono font-medium text-foreground">Core Toolset</span>
-            <span aria-hidden="true" className="text-border-strong">/</span>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mono">
-              {toolset.map((item, idx) => (
-                <span key={item} className="inline-flex items-center gap-3">
-                  <span>{item}</span>
-                  {idx < toolset.length - 1 && (
-                    <span aria-hidden="true" className="text-border-strong">·</span>
-                  )}
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </section>

@@ -25,7 +25,7 @@ export default function About() {
         <Reveal delay={0}>
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
-              <span className="mono text-xs text-olive">03. Background</span>
+              <span className="mono text-xs text-accent">03. Background</span>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl text-balance">
                 Mathematical foundations applied to real datasets.
               </h2>
@@ -48,7 +48,7 @@ export default function About() {
           {pillars.map((pillar, index) => (
             <Reveal key={pillar.num} delay={index * 60}>
               <div className="space-y-2">
-                <span className="mono text-xs text-olive">{pillar.num}</span>
+                <span className="mono text-xs text-accent">{pillar.num}</span>
                 <h3 className="text-sm font-semibold text-foreground">
                   {pillar.title}
                 </h3>

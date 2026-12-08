@@ -2,49 +2,49 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* ============ LIGHT THEME (SWISS EDITORIAL) ============ */
-  --background: #FAFAF8;
-  --background-soft: #F2F2EE;
+  /* ============ LIGHT THEME (CRISP EDITORIAL) ============ */
+  --background: #FFFFFF;
+  --background-soft: #F7F8FA;
 
   --surface: #FFFFFF;
-  --surface-2: #EAEAE4;
+  --surface-2: #EEF1F4;
 
-  --border: rgba(18, 19, 17, 0.10);
-  --border-muted: rgba(18, 19, 17, 0.06);
-  --border-strong: rgba(18, 19, 17, 0.22);
+  --border: rgba(17, 19, 21, 0.10);
+  --border-muted: rgba(17, 19, 21, 0.06);
+  --border-strong: rgba(17, 19, 21, 0.22);
 
-  --foreground: #121311;
-  --muted: #4C4E48;
-  --muted-2: #6B6E66;
+  --foreground: #111315;
+  --muted: #495057;
+  --muted-2: #6C757D;
 
-  /* Editorial Olive Accent (WCAG AA/AAA on Light) */
-  --olive: #4A5438;
-  --olive-soft: rgba(74, 84, 56, 0.10);
-  --olive-hover: #3B442C;
-  --accent-fg: #FAFAF8;
+  /* Deep Navy Accent (WCAG AAA on White) */
+  --accent: #1E3A5F;
+  --accent-soft: rgba(30, 58, 95, 0.08);
+  --accent-hover: #162C47;
+  --accent-fg: #FFFFFF;
 }
 
 .dark {
   /* ============ DARK THEME (DEEP CHARCOAL) ============ */
-  --background: #0B0C0A;
-  --background-soft: #121310;
+  --background: #0C0D0F;
+  --background-soft: #131518;
 
-  --surface: #151713;
-  --surface-2: #21241D;
+  --surface: #15181C;
+  --surface-2: #1E2228;
 
-  --border: rgba(242, 241, 234, 0.10);
-  --border-muted: rgba(242, 241, 234, 0.06);
-  --border-strong: rgba(242, 241, 234, 0.20);
+  --border: rgba(241, 243, 245, 0.10);
+  --border-muted: rgba(241, 243, 245, 0.06);
+  --border-strong: rgba(241, 243, 245, 0.20);
 
-  --foreground: #F2F1EA;
-  --muted: #A9ABA2;
-  --muted-2: #83867C;
+  --foreground: #F1F3F5;
+  --muted: #A6ADB7;
+  --muted-2: #7D8590;
 
-  /* Editorial Olive Accent (WCAG AA/AAA on Dark) */
-  --olive: #9CA584;
-  --olive-soft: rgba(156, 165, 132, 0.14);
-  --olive-hover: #B0B998;
-  --accent-fg: #0B0C0A;
+  /* Muted Steel Blue Accent (WCAG AA/AAA on Charcoal) */
+  --accent: #7FA4CF;
+  --accent-soft: rgba(127, 164, 207, 0.12);
+  --accent-hover: #96B6DB;
+  --accent-fg: #0C0D0F;
 }
 
 @theme inline {
@@ -62,9 +62,9 @@
   --color-muted: var(--muted);
   --color-muted-2: var(--muted-2);
 
-  --color-olive: var(--olive);
-  --color-olive-soft: var(--olive-soft);
-  --color-olive-hover: var(--olive-hover);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-fg: var(--accent-fg);
 
   --font-sans: var(--font-plus-jakarta);
@@ -108,7 +108,7 @@ svg {
 }
 
 ::selection {
-  background: var(--olive-soft);
+  background: var(--accent-soft);
   color: var(--foreground);
 }
 

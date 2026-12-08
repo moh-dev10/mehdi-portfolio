@@ -86,8 +86,8 @@ export default function RadarChart() {
         <polygon
           points={createDataPolygon()}
           style={{
-            fill: "var(--olive-soft)",
-            stroke: "var(--olive)",
+            fill: "var(--accent-soft)",
+            stroke: "var(--accent)",
           }}
           strokeWidth="1.75"
           strokeLinejoin="round"
@@ -104,7 +104,7 @@ export default function RadarChart() {
               cy={point.y}
               r="3"
               style={{
-                fill: "var(--olive)",
+                fill: "var(--accent)",
                 stroke: "var(--surface)",
               }}
               strokeWidth="1.5"

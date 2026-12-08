@@ -26,7 +26,7 @@ export default function ScrollProgress() {
       className="fixed top-0 left-0 z-50 h-[2px] transition-[width] duration-75 ease-linear pointer-events-none"
       style={{
         width: `${scrollWidth}%`,
-        backgroundColor: "var(--olive)",
+        backgroundColor: "var(--accent)",
       }}
     />
   );

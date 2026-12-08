@@ -14,7 +14,7 @@ export default function ProjectCard({ project, onInspect }) {
         <button
           type="button"
           onClick={() => onInspect?.(project)}
-          className="relative block aspect-[4/3] w-full overflow-hidden border-b border-border bg-surface-2 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive"
+          className="relative block aspect-[4/3] w-full overflow-hidden border-b border-border bg-surface-2 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           aria-label={`Inspect ${project.title}`}
         >
           {/* Styled fallback container behind image */}
@@ -36,7 +36,7 @@ export default function ProjectCard({ project, onInspect }) {
         {/* Minimal Editorial Copy */}
         <div className="p-5 sm:p-6">
           <div className="mono flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-2">
-            <span className="font-medium text-olive">{project.category}</span>
+            <span className="font-medium text-accent">{project.category}</span>
             {project.tags?.length > 0 && (
               <>
                 <span aria-hidden="true">·</span>
@@ -49,7 +49,7 @@ export default function ProjectCard({ project, onInspect }) {
             <button
               type="button"
               onClick={() => onInspect?.(project)}
-              className="text-left transition-colors hover:text-olive cursor-pointer"
+              className="text-left transition-colors hover:text-accent cursor-pointer"
             >
               {project.title}
             </button>
@@ -66,7 +66,7 @@ export default function ProjectCard({ project, onInspect }) {
         <button
           type="button"
           onClick={() => onInspect?.(project)}
-          className="inline-flex items-center gap-1 font-semibold text-foreground transition-colors hover:text-olive cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1 font-semibold text-foreground transition-colors hover:text-accent cursor-pointer whitespace-nowrap"
         >
           <span>Project Overview</span>
           <ArrowUpRight size={13} aria-hidden="true" />
@@ -78,7 +78,7 @@ export default function ProjectCard({ project, onInspect }) {
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-muted transition-colors hover:text-olive whitespace-nowrap"
+              className="inline-flex items-center gap-1 font-medium text-muted transition-colors hover:text-accent whitespace-nowrap"
             >
               <span>GitHub</span>
               <ArrowUpRight size={12} aria-hidden="true" />
@@ -90,7 +90,7 @@ export default function ProjectCard({ project, onInspect }) {
               href={project.demoUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-muted transition-colors hover:text-olive whitespace-nowrap"
+              className="inline-flex items-center gap-1 font-medium text-muted transition-colors hover:text-accent whitespace-nowrap"
             >
               <span>Demo</span>
               <ArrowUpRight size={12} aria-hidden="true" />

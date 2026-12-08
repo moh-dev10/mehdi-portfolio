@@ -49,7 +49,7 @@ export default function ProjectsGridClient({ projects }) {
               onClick={() => setActiveCategory(category)}
               className={`rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
-                  ? "bg-olive text-accent-fg"
+                  ? "bg-accent text-accent-fg"
                   : "bg-background-soft text-muted hover:text-foreground"
               }`}
             >
@@ -83,7 +83,7 @@ export default function ProjectsGridClient({ projects }) {
           >
             {/* Modal Top Bar */}
             <div className="flex items-center justify-between border-b border-border px-5 py-3.5 sm:px-6">
-              <span className="mono text-xs text-olive">{selectedProject.category}</span>
+              <span className="mono text-xs text-accent">{selectedProject.category}</span>
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
@@ -128,7 +128,7 @@ export default function ProjectsGridClient({ projects }) {
                       href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-[2px] bg-olive px-4 py-2 text-xs font-semibold text-accent-fg transition-colors hover:bg-olive-hover"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] bg-accent px-4 py-2 text-xs font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
                     >
                       <span>View Repository</span>
                       <ArrowUpRight size={13} />
@@ -138,7 +138,7 @@ export default function ProjectsGridClient({ projects }) {
                       href="https://github.com/"
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-border-strong bg-background-soft px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-olive hover:text-olive"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-border-strong bg-background-soft px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
                     >
                       <span>GitHub Profile</span>
                       <ArrowUpRight size={13} />
@@ -150,7 +150,7 @@ export default function ProjectsGridClient({ projects }) {
                       href={selectedProject.demoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-border-strong px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-olive hover:text-olive"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-border-strong px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
                     >
                       <span>Live Demo</span>
                       <ArrowUpRight size={13} />

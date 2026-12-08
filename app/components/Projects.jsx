@@ -11,7 +11,7 @@ export default async function Projects() {
         <Reveal delay={0}>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
-              <span className="mono text-xs text-olive">01. Selected Work</span>
+              <span className="mono text-xs text-accent">01. Selected Work</span>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl text-balance">
                 Exploratory data & machine learning projects.
               </h2>

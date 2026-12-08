@@ -11,9 +11,9 @@ export default function Footer() {
           <div className="max-w-sm">
             <a
               href="#hero"
-              className="text-base font-bold tracking-tight text-foreground transition-colors hover:text-olive"
+              className="text-base font-bold tracking-tight text-foreground transition-colors hover:text-accent"
             >
-              Mehdi<span className="text-olive">.</span>
+              Mehdi<span className="text-accent">.</span>
             </a>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Second-year Data Science student at USTHB, Algiers. Available for 2026 summer internships and collaborative research.
@@ -24,7 +24,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium">
             <a
               href="mailto:mehdi.datasci@outlook.com"
-              className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-olive"
+              className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-accent"
             >
               <span>mehdi.datasci@outlook.com</span>
               <ArrowUpRight size={12} aria-hidden="true" />
@@ -34,7 +34,7 @@ export default function Footer() {
               href="https://github.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-olive"
+              className="transition-colors hover:text-accent"
             >
               GitHub
             </a>
@@ -43,14 +43,14 @@ export default function Footer() {
               href="https://www.linkedin.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-olive"
+              className="transition-colors hover:text-accent"
             >
               LinkedIn
             </a>
 
             <a
               href="#hero"
-              className="inline-flex items-center gap-1 font-semibold text-foreground transition-colors hover:text-olive"
+              className="inline-flex items-center gap-1 font-semibold text-foreground transition-colors hover:text-accent"
               aria-label="Back to top of page"
             >
               <span>Back to top</span>
@@ -70,7 +70,7 @@ export default function Footer() {
                 href="https://www.instagram.com/mohdev10/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted underline decoration-border-strong underline-offset-2 transition-colors hover:text-olive"
+                className="text-muted underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent"
               >
                 moh-dev10
               </a>

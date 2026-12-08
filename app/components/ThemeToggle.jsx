@@ -13,17 +13,17 @@ export default function ThemeToggle({ className = "" }) {
       onClick={toggleTheme}
       aria-label={mounted ? (isDark ? "Switch to light theme" : "Switch to dark theme") : "Toggle theme"}
       title={mounted ? (isDark ? "Switch to light theme" : "Switch to dark theme") : "Toggle theme"}
-      className={`inline-flex h-9 items-center gap-2 rounded-[2px] border border-border bg-surface px-2.5 text-xs font-medium text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-background-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive whitespace-nowrap shrink-0 cursor-pointer ${className}`}
+      className={`inline-flex h-9 items-center gap-2 rounded-[2px] border border-border bg-surface px-2.5 text-xs font-medium text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-background-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent whitespace-nowrap shrink-0 cursor-pointer ${className}`}
     >
       {mounted ? (
         isDark ? (
           <>
-            <Sun size={14} className="text-olive" aria-hidden="true" />
+            <Sun size={14} className="text-accent" aria-hidden="true" />
             <span className="hidden sm:inline">Light</span>
           </>
         ) : (
           <>
-            <Moon size={14} className="text-olive" aria-hidden="true" />
+            <Moon size={14} className="text-accent" aria-hidden="true" />
             <span className="hidden sm:inline">Dark</span>
           </>
         )
