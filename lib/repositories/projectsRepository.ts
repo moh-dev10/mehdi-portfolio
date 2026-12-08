@@ -12,6 +12,7 @@ function normalizeProject(item: Partial<ProjectRecord> & Partial<ProjectDbRow>):
     title: item.title || "",
     slug: item.slug || "",
     description: item.description || "",
+    details: item.details,
     category: item.category || "",
     image: item.image || "",
     tags: Array.isArray(item.tags) ? item.tags : [],

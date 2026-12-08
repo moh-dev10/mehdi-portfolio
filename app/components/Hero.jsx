@@ -1,122 +1,124 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
+
+const toolset = [
+  "Python",
+  "SQL",
+  "Pandas",
+  "NumPy",
+  "Scikit-learn",
+  "Matplotlib",
+  "Seaborn",
+  "Jupyter",
+  "Git",
+];
 
 export default function Hero() {
   return (
-    <section id="hero" className="section border-b border-border pt-28 pb-20">
+    <section id="hero" className="border-b border-border pt-28 pb-14 md:pt-36 md:pb-20">
       <div className="wrap">
-        <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          {/* Main Editorial Narrative */}
-          <Reveal delay={0} duration={450} y={12}>
-            <div className="mono text-xs uppercase tracking-[0.18em] text-olive">
-              USTHB, Algiers — Data Science (L2)
+        <div className="grid items-stretch gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
+          {/* Editorial Headline & CTAs */}
+          <Reveal delay={0} duration={420} y={10} className="flex flex-col justify-between">
+            <div>
+              <p className="mono text-xs tracking-wide text-olive">
+                USTHB, Algiers · Data Science Undergraduate
+              </p>
+
+              <h1 className="mt-4 max-w-2xl text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold tracking-tight text-foreground leading-[1.08] text-balance">
+                Statistical modeling and disciplined data pipelines.
+              </h1>
+
+              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
+                Second-year Data Science student working with Python, SQL, and Scikit-learn—focused on exploratory clarity and sound validation before complexity.
+              </p>
             </div>
 
-            <h1 className="mt-5 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15]">
-              Mehdi.
-              <span className="block font-normal text-muted">
-                Data Science student studying analytical pipelines and statistical modelling.
-              </span>
-            </h1>
-
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-muted">
-              I am a second-year undergraduate in the Data Science program at USTHB. My work focuses on working through the messy realities of real data — exploratory analysis, data cleaning in Python, SQL querying, and evaluating machine learning algorithms with proper validation discipline.
-            </p>
-
-            {/* Direct action links */}
-            <div className="mt-9 flex flex-wrap items-center gap-4 text-xs font-medium">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-[4px] bg-olive px-4 py-2.5 text-[#10110F] font-semibold transition-colors hover:bg-olive-hover"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-olive px-5 py-2.5 text-sm font-semibold text-accent-fg transition-colors duration-150 hover:bg-olive-hover whitespace-nowrap shrink-0"
               >
-                <span>View Projects</span>
-                <ArrowDown size={14} />
-              </a>
-
-              <a
-                href="#case"
-                className="inline-flex items-center gap-2 rounded-[4px] border border-border bg-surface px-4 py-2.5 text-foreground transition-colors hover:border-border-strong hover:bg-surface-2"
-              >
-                <span>Case Study</span>
-                <ArrowDown size={14} />
+                <span>View Selected Work</span>
+                <ArrowDown size={15} aria-hidden="true" />
               </a>
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 text-muted transition-colors hover:text-foreground"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-olive hover:text-olive whitespace-nowrap shrink-0"
               >
-                <span>Get in touch</span>
-                <ArrowRight size={14} />
+                <span>Get in Touch</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
           </Reveal>
 
-          {/* Academic & Curriculum Index Card (Swiss / Tabular Record) */}
-          <Reveal delay={90} duration={500} y={14}>
-            <div className="rounded-[4px] border border-border bg-surface p-6 sm:p-7">
-              <div className="border-b border-border pb-4">
-                <span className="mono text-[11px] uppercase tracking-wider text-olive">
-                  Curriculum & Working Focus
-                </span>
+          {/* Swiss Tabular Profile Index */}
+          <Reveal delay={70} duration={460} y={12}>
+            <div className="flex h-full flex-col justify-between rounded-[2px] border border-border bg-surface p-6">
+              <div className="border-b border-border pb-3.5">
+                <span className="mono text-xs text-muted-2">Profile Index</span>
                 <p className="mt-1 text-sm font-semibold text-foreground">
-                  Academic Index · Second Year Undergraduate
+                  Mehdi · Licence Data Science (L2)
                 </p>
               </div>
 
-              <dl className="mt-4 divide-y divide-border text-xs">
-                <div className="flex justify-between py-2.5">
-                  <dt className="mono text-muted-2">Institution</dt>
-                  <dd className="font-medium text-foreground">USTHB, Algiers</dd>
+              <dl className="my-2 divide-y divide-border-muted text-xs">
+                <div className="flex items-baseline justify-between gap-4 py-3">
+                  <dt className="mono text-muted-2">University</dt>
+                  <dd className="text-right font-medium text-foreground">USTHB, Algiers</dd>
                 </div>
 
-                <div className="flex justify-between py-2.5">
-                  <dt className="mono text-muted-2">Program</dt>
-                  <dd className="font-medium text-foreground">Licence Data Science (L2)</dd>
-                </div>
-
-                <div className="flex justify-between py-2.5">
+                <div className="flex items-baseline justify-between gap-4 py-3">
                   <dt className="mono text-muted-2">Baccalauréat</dt>
-                  <dd className="font-medium text-foreground">2025</dd>
+                  <dd className="mono text-right font-medium text-foreground">2025</dd>
                 </div>
 
-                <div className="flex justify-between py-2.5">
-                  <dt className="mono text-muted-2">Current Coursework</dt>
+                <div className="flex items-baseline justify-between gap-4 py-3">
+                  <dt className="mono text-muted-2">Coursework</dt>
                   <dd className="text-right font-medium text-foreground">
-                    Inference, Linear Algebra, SQL, ML
+                    Probability · Linear Algebra · SQL · ML
                   </dd>
                 </div>
 
-                <div className="flex justify-between py-2.5">
-                  <dt className="mono text-muted-2">Working Environment</dt>
-                  <dd className="font-medium text-foreground">Python 3 · Jupyter · Git</dd>
+                <div className="flex items-baseline justify-between gap-4 py-3">
+                  <dt className="mono text-muted-2">Projects</dt>
+                  <dd className="mono text-right font-medium text-foreground">
+                    4 Documented Studies
+                  </dd>
                 </div>
 
-                <div className="flex justify-between py-2.5">
-                  <dt className="mono text-muted-2">Active Libraries</dt>
-                  <dd className="font-medium text-foreground">Pandas · NumPy · Scikit-learn</dd>
-                </div>
-
-                <div className="flex justify-between py-2.5">
-                  <dt className="mono text-muted-2">Portfolio</dt>
-                  <dd className="font-medium text-foreground">4 documented projects</dd>
-                </div>
-
-                <div className="flex justify-between py-2.5">
-                  <dt className="mono text-muted-2">Status</dt>
-                  <dd className="flex items-center gap-1.5 font-medium text-olive">
-                    <span className="size-1.5 rounded-full bg-olive" />
-                    Seeking summer student internships
+                <div className="flex items-baseline justify-between gap-4 py-3">
+                  <dt className="mono text-muted-2">Availability</dt>
+                  <dd className="text-right font-medium text-olive">
+                    Summer Internships
                   </dd>
                 </div>
               </dl>
 
-              <div className="mt-5 border-t border-border pt-4">
-                <p className="text-[11px] leading-relaxed text-muted-2 italic">
-                  &ldquo;Focusing on understanding data distributions and sound validation before increasing model complexity.&rdquo;
-                </p>
+              <div className="border-t border-border pt-3.5 text-xs text-muted-2">
+                Algiers, Algeria · French, English, Arabic
               </div>
             </div>
           </Reveal>
+        </div>
+
+        {/* Calm Full-Width Toolset Bar */}
+        <div className="mt-12 border-t border-border pt-6">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-2">
+            <span className="mono font-medium text-foreground">Core Toolset</span>
+            <span aria-hidden="true" className="text-border-strong">/</span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mono">
+              {toolset.map((item, idx) => (
+                <span key={item} className="inline-flex items-center gap-3">
+                  <span>{item}</span>
+                  {idx < toolset.length - 1 && (
+                    <span aria-hidden="true" className="text-border-strong">·</span>
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,10 +1,9 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Marquee from "./components/Marquee";
-import About from "./components/About";
-import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import CaseStudy from "./components/CaseStudy";
+import About from "./components/About";
+import Skills from "./components/Skills";
 import Education from "./components/Education";
 import Connect from "./components/Connect";
 import Contact from "./components/Contact";
@@ -16,11 +15,10 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Marquee />
-        <About />
-        <Skills />
         <Projects />
         <CaseStudy />
+        <About />
+        <Skills />
         <Education />
         <Connect />
         <Contact />

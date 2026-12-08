@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import MobileNav from "./MobileNav";
+import ThemeToggle from "./ThemeToggle";
 
 export const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Case Study", href: "#case" },
+  { name: "About", href: "#about" },
   { name: "Education", href: "#education" },
-  { name: "Network", href: "#connect" },
-  { name: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -20,9 +18,9 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 16);
 
-      const sectionIds = ["about", "skills", "projects", "case", "education", "connect", "contact"];
+      const sectionIds = ["projects", "case", "about", "skills", "education", "contact"];
       const current = sectionIds.find((id) => {
         const el = document.getElementById(id);
         if (!el) return false;
@@ -30,7 +28,11 @@ export default function Navbar() {
         return rect.top <= 140 && rect.bottom >= 140;
       });
 
-      if (current) setActiveSection(current);
+      if (current) {
+        setActiveSection(current === "skills" ? "about" : current);
+      } else if (window.scrollY < 100) {
+        setActiveSection("");
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -41,26 +43,23 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-40 transition-all duration-200 ${
+      className={`fixed top-0 right-0 left-0 z-40 transition-colors duration-200 ${
         isScrolled
-          ? "border-b border-border bg-background/90 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+          ? "border-b border-border bg-background/92 backdrop-blur-md"
+          : "border-b border-border-muted bg-background/80 backdrop-blur-sm"
       }`}
     >
-      <div className="wrap flex h-[68px] items-center justify-between">
-        {/* Brand */}
-        <a href="#hero" className="flex items-center gap-[11px] group">
-          <span className="grid size-[34px] place-items-center rounded-[4px] border border-border-strong bg-surface text-[0.95rem] font-semibold text-olive transition-colors group-hover:border-olive">
-            M
-          </span>
-
-          <span className="text-[1.05rem] font-bold tracking-tight text-foreground">
-            Mehdi<span className="text-olive">.</span>
-          </span>
+      <div className="wrap flex h-16 items-center justify-between gap-8">
+        {/* Zone 1: Single-line brand wordmark */}
+        <a
+          href="#hero"
+          className="text-base font-bold tracking-tight text-foreground whitespace-nowrap shrink-0 transition-colors hover:text-olive"
+        >
+          Mehdi<span className="text-olive">.</span>
         </a>
 
-        {/* Navigation */}
-        <nav className="hidden items-center gap-1 lg:flex">
+        {/* Zone 2: Concise single-line navigation links */}
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
           {navLinks.map((link) => {
             const sectionId = link.href.replace("#", "");
             const isActive = activeSection === sectionId;
@@ -69,34 +68,37 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className={`relative rounded-[4px] px-3.5 py-1.5 text-[0.88rem] font-medium transition-colors ${
+                className={`relative py-1 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
                   isActive
                     ? "text-foreground"
-                    : "text-muted hover:bg-surface hover:text-foreground"
+                    : "text-muted hover:text-foreground"
                 }`}
               >
                 {link.name}
-                {isActive && (
-                  <span className="absolute right-3.5 bottom-0 left-3.5 h-[1.5px] bg-olive" />
-                )}
+                <span
+                  className={`absolute right-0 -bottom-0.5 left-0 h-[1.5px] bg-olive transition-opacity duration-150 ${
+                    isActive ? "opacity-100" : "opacity-0"
+                  }`}
+                />
               </a>
             );
           })}
         </nav>
 
-        {/* CTA Button */}
-        <div className="hidden lg:flex lg:items-center">
+        {/* Zone 3: Theme toggle & primary contact action */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <ThemeToggle />
+
           <a
             href="#contact"
-            className="flex items-center gap-2 rounded-[4px] border border-border-strong bg-surface px-3.5 py-1.5 text-[0.88rem] font-medium text-foreground transition-all hover:border-olive hover:text-olive"
+            className="hidden md:inline-flex h-9 items-center gap-1.5 rounded-[2px] bg-olive px-4 text-xs font-semibold text-accent-fg transition-colors duration-150 hover:bg-olive-hover whitespace-nowrap shrink-0"
           >
             <span>Contact</span>
-            <ArrowRight size={15} className="-rotate-45" />
+            <ArrowUpRight size={13} aria-hidden="true" />
           </a>
-        </div>
 
-        {/* Mobile menu */}
-        <MobileNav />
+          <MobileNav />
+        </div>
       </div>
     </header>
   );

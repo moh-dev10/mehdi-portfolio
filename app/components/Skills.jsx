@@ -3,10 +3,10 @@ import Reveal from "./Reveal";
 import { getSkillCategories } from "@/lib/repositories/skillsRepository";
 
 const nextStudies = [
-  { topic: "PyTorch", note: "Deep learning mathematical foundations" },
-  { topic: "Docker", note: "Containerized environments for reproducibility" },
-  { topic: "Streamlit", note: "Interactive prototypes for model demonstration" },
-  { topic: "NLP", note: "Text preprocessing & tokenization techniques" },
+  { topic: "PyTorch", note: "Deep learning foundations" },
+  { topic: "Docker", note: "Reproducible environments" },
+  { topic: "Streamlit", note: "Interactive model demos" },
+  { topic: "NLP", note: "Text preprocessing & embeddings" },
 ];
 
 export default async function Skills() {
@@ -15,50 +15,47 @@ export default async function Skills() {
   return (
     <section id="skills" className="section border-b border-border">
       <div className="wrap">
-        {/* Section header */}
         <Reveal delay={0}>
-          <div className="max-w-2xl">
-            <div className="mono text-xs uppercase tracking-[0.18em] text-olive">
-              02 / Technical Matrix
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-xl">
+              <span className="mono text-xs text-olive">04. Technical Matrix</span>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl text-balance">
+                Working toolset & domain focus.
+              </h2>
             </div>
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-              Working toolset & academic proficiencies.
-            </h2>
-
-            <p className="mt-3 text-sm text-muted">
-              Organized by functional domain and current academic application rather than arbitrary scores.
+            <p className="max-w-sm text-sm text-muted">
+              Organized by practical application across coursework and exploratory projects.
             </p>
           </div>
         </Reveal>
 
-        {/* 2-Column Layout */}
-        <div className="mt-12 grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-          {/* Left: Structured Matrix */}
+        <div className="mt-10 grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
+          {/* Structured Domain Matrix */}
           <Reveal delay={40}>
             <div className="space-y-8">
               {skillMatrix.map((group) => (
                 <div key={group.category} className="border-t border-border pt-4">
-                  <span className="mono text-[11px] uppercase tracking-wider text-muted-2">
+                  <span className="mono text-xs font-medium text-muted-2">
                     {group.category}
                   </span>
 
-                  <div className="mt-3 divide-y divide-border">
+                  <div className="mt-3 divide-y divide-border-muted">
                     {group.items.map((item) => (
                       <div
                         key={item.name}
-                        className="flex flex-col justify-between py-2.5 sm:flex-row sm:items-baseline sm:gap-4"
+                        className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row sm:items-baseline sm:gap-4"
                       >
-                        <div className="flex items-baseline gap-3">
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                           <span className="text-sm font-medium text-foreground">
                             {item.name}
                           </span>
-                          <span className="text-xs text-muted-2">
+                          <span className="text-xs text-muted">
                             {item.desc}
                           </span>
                         </div>
 
-                        <span className="mono mt-1 shrink-0 text-[11px] text-olive sm:mt-0">
+                        <span className="mono shrink-0 text-xs text-olive">
                           {item.status}
                         </span>
                       </div>
@@ -69,35 +66,33 @@ export default async function Skills() {
             </div>
           </Reveal>
 
-          {/* Right: Radar balance & Study topics */}
-          <Reveal delay={100}>
-            <div className="space-y-10 lg:border-l lg:border-border lg:pl-10">
-              {/* Minimal Radar Chart */}
-              <div>
-                <span className="mono text-[11px] uppercase tracking-wider text-muted-2">
-                  Relative Balance · Academic Self-Assessment
+          {/* Radar Chart & Upcoming Focus */}
+          <Reveal delay={90}>
+            <div className="space-y-8">
+              <div className="rounded-[2px] border border-border bg-surface p-6">
+                <span className="mono block text-xs text-muted-2">
+                  Relative Balance
                 </span>
-                <div className="mt-4 flex items-center justify-center rounded-[4px] border border-border bg-surface p-6">
+                <div className="mt-4 flex items-center justify-center">
                   <RadarChart />
                 </div>
               </div>
 
-              {/* Next Studies */}
-              <div className="border-t border-border pt-6">
-                <span className="mono text-[11px] uppercase tracking-wider text-muted-2">
-                  Upcoming Academic Exploration
+              <div className="border-t border-border pt-5">
+                <span className="mono text-xs font-medium text-muted-2">
+                  Upcoming Exploration
                 </span>
 
-                <div className="mt-4 space-y-3">
+                <div className="mt-3 divide-y divide-border-muted">
                   {nextStudies.map((study) => (
                     <div
                       key={study.topic}
-                      className="flex items-baseline justify-between rounded-[4px] border border-border bg-surface px-3.5 py-2.5 text-xs"
+                      className="flex items-baseline justify-between gap-4 py-2.5 text-xs"
                     >
                       <span className="font-medium text-foreground">
                         {study.topic}
                       </span>
-                      <span className="mono text-muted-2">
+                      <span className="mono text-muted-2 text-right">
                         {study.note}
                       </span>
                     </div>

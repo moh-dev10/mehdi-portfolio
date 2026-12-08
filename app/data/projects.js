@@ -4,10 +4,11 @@ export const projects = [
     title: "Customer Churn Prediction",
     slug: "customer-churn-prediction",
     description:
-      "A machine learning project exploring customer churn patterns and the factors associated with customer retention.",
+      "Predictive modeling and retention feature analysis using Scikit-learn and ROC-AUC cross-validation.",
+    details:
+      "Investigated telecom and subscription churn signals across tenure, contract structure, and billing frequency. Built reproducible preprocessing pipelines in Pandas and benchmarked regularized logistic regression against gradient-boosted classifiers using stratified 5-fold validation.",
     category: "Machine Learning",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+    image: "/images/project-churn-prediction.jpg",
     tags: ["Python", "Pandas", "Scikit-learn"],
     githubUrl: "#",
     demoUrl: null,
@@ -18,10 +19,11 @@ export const projects = [
     title: "Algiers Real Estate Analysis",
     slug: "algiers-real-estate-analysis",
     description:
-      "An exploratory analysis of property listings to investigate pricing distributions, location patterns, and market trends.",
+      "Exploratory pricing study and commune-level market distributions across Algiers property listings.",
+    details:
+      "Parsed unstructured bilingual property listings to normalize price-per-square-metre metrics, extract room counts via regular expressions, and map pricing variance across central and suburban Algiers communes with Matplotlib and Seaborn.",
     category: "Data Analysis",
-    image:
-      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=85",
+    image: "/images/project-algiers-realestate.jpg",
     tags: ["Python", "Pandas", "Matplotlib", "Seaborn"],
     githubUrl: "#",
     demoUrl: null,
@@ -32,10 +34,11 @@ export const projects = [
     title: "Arabic Sentiment Analysis",
     slug: "arabic-sentiment-analysis",
     description:
-      "An NLP exploration of Arabic text classification, preprocessing, and sentiment analysis.",
-    category: "Natural Language Processing",
-    image:
-      "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85",
+      "Text normalization, tokenization, and baseline sentiment classification on Arabic review corpora.",
+    details:
+      "Implemented diacritic stripping, alef/taa marbuta normalization, and TF-IDF n-gram vectorization for Arabic user reviews. Evaluated linear SVM and Multinomial Naive Bayes baselines via per-class F1 scores and confusion matrices.",
+    category: "NLP",
+    image: "/images/project-arabic-nlp.jpg",
     tags: ["Python", "NLP", "Scikit-learn"],
     githubUrl: "#",
     demoUrl: null,
@@ -46,10 +49,11 @@ export const projects = [
     title: "E-commerce Sales Analysis",
     slug: "ecommerce-sales-analysis",
     description:
-      "An analytics project exploring sales trends, product performance, and customer purchasing patterns.",
+      "Cohort retention, SQL revenue aggregations, and product category performance tracking.",
+    details:
+      "Combined SQL window queries with Pandas cohort matrices to quantify monthly repeat purchase behavior, seasonal order elasticity, and category revenue concentration across multi-quarter transaction logs.",
     category: "Data Analytics",
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
+    image: "/images/project-ecommerce-sales.jpg",
     tags: ["Python", "SQL", "Pandas", "Seaborn"],
     githubUrl: "#",
     demoUrl: null,

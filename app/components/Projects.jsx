@@ -1,5 +1,5 @@
-import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
+import ProjectsGridClient from "./ProjectsGridClient";
 import { getProjects } from "@/lib/repositories/projectsRepository";
 
 export default async function Projects() {
@@ -9,28 +9,21 @@ export default async function Projects() {
     <section id="projects" className="section border-b border-border">
       <div className="wrap">
         <Reveal delay={0}>
-          <div className="max-w-2xl">
-            <div className="mono text-xs uppercase tracking-[0.18em] text-olive">
-              03 / Projects
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-xl">
+              <span className="mono text-xs text-olive">01. Selected Work</span>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl text-balance">
+                Exploratory data & machine learning projects.
+              </h2>
             </div>
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-              Selected exploratory data projects.
-            </h2>
-
-            <p className="mt-3 text-sm text-muted">
-              Four foundational projects documenting machine learning experimentation, exploratory data analysis, and predictive modeling on open datasets.
+            <p className="max-w-sm text-sm text-muted">
+              Applied coursework and independent notebooks examining classification, pricing analysis, and Arabic NLP.
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {projects.map((project, index) => (
-            <Reveal key={project.id} delay={index * 80} duration={600}>
-              <ProjectCard project={project} />
-            </Reveal>
-          ))}
-        </div>
+        <ProjectsGridClient projects={projects} />
       </div>
     </section>
   );

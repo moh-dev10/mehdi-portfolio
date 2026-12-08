@@ -1,70 +1,102 @@
+"use client";
+
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, onInspect }) {
+  const hasGithub = project.githubUrl && project.githubUrl !== "#";
+  const hasDemo = Boolean(project.demoUrl);
+
   return (
-    <article className="group flex flex-col justify-between rounded-[4px] border border-border bg-surface transition-colors duration-150 hover:border-border-strong">
+    <article className="group flex flex-col justify-between rounded-[2px] border border-border bg-surface transition-colors duration-200 hover:border-border-strong">
       <div>
-        <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-surface-2/40">
+        {/* Visual Anchor */}
+        <button
+          type="button"
+          onClick={() => onInspect?.(project)}
+          className="relative block aspect-[4/3] w-full overflow-hidden border-b border-border bg-surface-2 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive"
+          aria-label={`Inspect ${project.title}`}
+        >
+          {/* Styled fallback container behind image */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-background-soft p-6 text-center">
+            <span className="mono text-xs text-muted-2">{project.category}</span>
+            <span className="mt-1 text-sm font-medium text-foreground">{project.title}</span>
+          </div>
+
           <Image
             src={project.image}
             alt={project.title}
             fill
+            sizes="(max-width: 768px) 100vw, 50vw"
             referrerPolicy="no-referrer"
-            className="object-cover transition-opacity duration-300 opacity-90 group-hover:opacity-100"
+            className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
           />
-        </div>
+        </button>
 
+        {/* Minimal Editorial Copy */}
         <div className="p-5 sm:p-6">
-          <span className="mono text-[11px] uppercase tracking-wider text-olive">
-            {project.category}
-          </span>
+          <div className="mono flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-2">
+            <span className="font-medium text-olive">{project.category}</span>
+            {project.tags?.length > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{project.tags.join(" · ")}</span>
+              </>
+            )}
+          </div>
 
-          <h3 className="mt-2 text-lg font-semibold text-foreground">
-            {project.title}
+          <h3 className="mt-2.5 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+            <button
+              type="button"
+              onClick={() => onInspect?.(project)}
+              className="text-left transition-colors hover:text-olive cursor-pointer"
+            >
+              {project.title}
+            </button>
           </h3>
 
-          <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
+          <p className="mt-1.5 text-sm leading-relaxed text-muted line-clamp-2">
             {project.description}
           </p>
-
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="mono rounded-[2px] border border-border bg-background-soft px-2 py-0.5 text-[11px] text-muted-2"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
 
-      <div className="flex items-center gap-4 border-t border-border px-5 py-3 text-xs sm:px-6">
-        {project.githubUrl && (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-olive"
-          >
-            <span>GitHub</span>
-            <ArrowUpRight size={13} />
-          </a>
-        )}
+      {/* Action Strip */}
+      <div className="flex items-center justify-between border-t border-border-muted px-5 py-3.5 text-xs sm:px-6">
+        <button
+          type="button"
+          onClick={() => onInspect?.(project)}
+          className="inline-flex items-center gap-1 font-semibold text-foreground transition-colors hover:text-olive cursor-pointer whitespace-nowrap"
+        >
+          <span>Project Overview</span>
+          <ArrowUpRight size={13} aria-hidden="true" />
+        </button>
 
-        {project.demoUrl && (
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-olive"
-          >
-            <span>Live demo</span>
-            <ArrowUpRight size={13} />
-          </a>
-        )}
+        <div className="flex items-center gap-4">
+          {hasGithub && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-muted transition-colors hover:text-olive whitespace-nowrap"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          )}
+
+          {hasDemo && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-muted transition-colors hover:text-olive whitespace-nowrap"
+            >
+              <span>Demo</span>
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );

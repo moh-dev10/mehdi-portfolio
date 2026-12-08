@@ -81,6 +81,7 @@ export interface ProjectRecord {
   title: string;
   slug: string;
   description: string;
+  details?: string;
   category: string;
   image: string;
   tags: string[];

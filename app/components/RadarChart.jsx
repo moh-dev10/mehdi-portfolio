@@ -9,7 +9,7 @@ const data = [
 
 const size = 300;
 const center = size / 2;
-const radius = 95;
+const radius = 92;
 const levels = 4;
 
 const angleStep = (Math.PI * 2) / data.length;
@@ -43,7 +43,7 @@ function createDataPolygon() {
 
 export default function RadarChart() {
   return (
-    <div className="w-full max-w-[300px]">
+    <div className="w-full max-w-[280px]">
       <svg
         viewBox={`0 0 ${size} ${size}`}
         className="h-auto w-full overflow-visible"
@@ -59,7 +59,7 @@ export default function RadarChart() {
               key={`level-${index}`}
               points={createPolygon(scale)}
               fill="none"
-              stroke="rgba(242, 241, 234, 0.08)"
+              style={{ stroke: "var(--border)" }}
               strokeWidth="1"
             />
           );
@@ -76,7 +76,7 @@ export default function RadarChart() {
               y1={center}
               x2={point.x}
               y2={point.y}
-              stroke="rgba(242, 241, 234, 0.08)"
+              style={{ stroke: "var(--border)" }}
               strokeWidth="1"
             />
           );
@@ -85,9 +85,11 @@ export default function RadarChart() {
         {/* Data polygon */}
         <polygon
           points={createDataPolygon()}
-          fill="rgba(146, 151, 127, 0.15)"
-          stroke="#92977F"
-          strokeWidth="1.8"
+          style={{
+            fill: "var(--olive-soft)",
+            stroke: "var(--olive)",
+          }}
+          strokeWidth="1.75"
           strokeLinejoin="round"
         />
 
@@ -101,8 +103,10 @@ export default function RadarChart() {
               cx={point.x}
               cy={point.y}
               r="3"
-              fill="#92977F"
-              stroke="#10110F"
+              style={{
+                fill: "var(--olive)",
+                stroke: "var(--surface)",
+              }}
               strokeWidth="1.5"
             />
           );
@@ -110,7 +114,7 @@ export default function RadarChart() {
 
         {/* Labels */}
         {data.map((item, index) => {
-          const point = getPoint(index, 1.25);
+          const point = getPoint(index, 1.24);
 
           const textAnchor =
             point.x < center - 8
@@ -126,7 +130,8 @@ export default function RadarChart() {
               y={point.y}
               textAnchor={textAnchor}
               dominantBaseline="middle"
-              className="fill-[#A5A69D] font-mono text-[10px]"
+              style={{ fill: "var(--muted)" }}
+              className="mono text-[10px]"
             >
               {item.label}
             </text>
